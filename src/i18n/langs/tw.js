@@ -144,6 +144,17 @@ const tw = {
     custom: '自定義',
     minimize_window: '隱藏窗口',
     maximize_window: '最大化窗口',
+    mp4_duration: 'MP4 時長',
+    mp4_url: 'MP4 位址',
+    mp4_url_placeholder: 'https://example.com/video.mp4',
+    get_duration: '取得時長',
+    mp4_loading: '正在載入中繼資料...',
+    mp4_url_invalid: '請輸入有效的 MP4 位址。',
+    mp4_duration_failed: '取得 MP4 中繼資料失敗。',
+    mp4_duration_timeout: '取得 MP4 中繼資料逾時。',
+    mp4_duration_invalid: '無法解析 MP4 時長。',
+    duration_result: '時長: {duration}',
+    duration_seconds: '{seconds} 秒',
   },
 };
 

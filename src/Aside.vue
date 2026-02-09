@@ -4,6 +4,7 @@
       <!-- new connection button -->
       <div class="aside-top-container">
         <el-button class='aside-setting-btn' type="primary" icon="el-icon-time" @click="$refs.commandLogDialog.show()" :title='$t("message.command_log")+" Ctrl+g"' plain></el-button>
+        <el-button class='aside-setting-btn' type="primary" icon="fa fa-film" @click="$refs.mp4DurationDialog.show()" :title='$t("message.mp4_duration")' plain></el-button>
         <el-button class='aside-setting-btn' type="primary" icon="el-icon-setting" @click="$refs.settingDialog.show()" :title='$t("message.settings")+" Ctrl+,"' plain></el-button>
 
         <div class="aside-new-connection-container">
@@ -26,6 +27,8 @@
       <HotKeys ref='hotKeysDialog'></HotKeys>
       <!-- custom shell formatter -->
       <CustomFormatter></CustomFormatter>
+      <!-- mp4 duration -->
+      <Mp4Duration ref='mp4DurationDialog'></Mp4Duration>
     </div>
 
     <!-- connection list -->
@@ -40,12 +43,13 @@ import NewConnectionDialog from '@/components/NewConnectionDialog';
 import CommandLog from '@/components/CommandLog';
 import HotKeys from '@/components/HotKeys';
 import CustomFormatter from '@/components/CustomFormatter';
+import Mp4Duration from '@/components/Mp4Duration';
 
 export default {
   data() {
     return {};
   },
-  components: { Connections, NewConnectionDialog, Setting, CommandLog, HotKeys, CustomFormatter },
+  components: { Connections, NewConnectionDialog, Setting, CommandLog, HotKeys, CustomFormatter, Mp4Duration },
   methods: {
     editConnectionFinished() {
       this.$refs.connections.initConnections();

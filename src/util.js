@@ -200,6 +200,84 @@ export default {
       return a.children ? -1 : (b.children ? 1 : 0);
     });
   },
+  getMp4Duration(url, options = {}) {
+    const timeoutMs = (options && Number.isFinite(options.timeoutMs)) ? options.timeoutMs : 15000;
+
+    return new Promise((resolve, reject) => {
+      if (!url || typeof url !== 'string') {
+        const error = new Error('Invalid URL');
+        error.code = 'invalid_url';
+        return reject(error);
+      }
+
+      if (typeof document === 'undefined') {
+        const error = new Error('Media metadata API not available');
+        error.code = 'unsupported';
+        return reject(error);
+      }
+
+      const video = document.createElement('video');
+      let settled = false;
+
+      const finish = (result, error) => {
+        if (settled) {
+          return;
+        }
+        settled = true;
+        clearTimeout(timer);
+        video.removeEventListener('loadedmetadata', onLoadedMetadata);
+        video.removeEventListener('durationchange', onDurationChange);
+        video.removeEventListener('error', onError);
+        video.pause();
+        video.removeAttribute('src');
+        try {
+          video.load();
+        } catch (e) {}
+
+        if (error) {
+          return reject(error);
+        }
+
+        return resolve(result);
+      };
+
+      const onLoadedMetadata = () => {
+        const duration = video.duration;
+        if (!Number.isFinite(duration) || duration <= 0) {
+          const error = new Error('Invalid duration');
+          error.code = 'invalid_duration';
+          return finish(null, error);
+        }
+        return finish(duration, null);
+      };
+
+      const onDurationChange = () => {
+        if (!Number.isFinite(video.duration) || video.duration <= 0) {
+          return;
+        }
+        return onLoadedMetadata();
+      };
+
+      const onError = () => {
+        const error = new Error('Failed to load media metadata');
+        error.code = 'load_error';
+        return finish(null, error);
+      };
+
+      const timer = setTimeout(() => {
+        const error = new Error('Timeout while loading media metadata');
+        error.code = 'timeout';
+        return finish(null, error);
+      }, timeoutMs);
+
+      video.addEventListener('loadedmetadata', onLoadedMetadata);
+      video.addEventListener('durationchange', onDurationChange);
+      video.addEventListener('error', onError);
+      video.preload = 'metadata';
+      video.src = url;
+      video.load();
+    });
+  },
   copyToClipboard(text) {
     const clipboard = require('electron').clipboard;
     clipboard.writeText(text ? text.toString() : '');
