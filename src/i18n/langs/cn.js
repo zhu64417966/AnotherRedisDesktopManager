@@ -144,6 +144,17 @@ const cn = {
     custom: '自定义',
     minimize_window: '隐藏窗口',
     maximize_window: '最大化窗口',
+    mp4_duration: 'MP4 时长',
+    mp4_url: 'MP4 地址',
+    mp4_url_placeholder: 'https://example.com/video.mp4',
+    get_duration: '获取时长',
+    mp4_loading: '正在加载元数据...',
+    mp4_url_invalid: '请输入有效的 MP4 地址。',
+    mp4_duration_failed: '获取 MP4 元数据失败。',
+    mp4_duration_timeout: '获取 MP4 元数据超时。',
+    mp4_duration_invalid: '无法解析 MP4 时长。',
+    duration_result: '时长: {duration}',
+    duration_seconds: '{seconds} 秒',
   },
 };
 

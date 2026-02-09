@@ -144,6 +144,17 @@ const ua = {
     custom: 'Hалаштувати',
     minimize_window: 'Сховати вікно',
     maximize_window: 'Розгорнути вікно',
+    mp4_duration: 'MP4 Duration',
+    mp4_url: 'MP4 URL',
+    mp4_url_placeholder: 'https://example.com/video.mp4',
+    get_duration: 'Get Duration',
+    mp4_loading: 'Loading metadata...',
+    mp4_url_invalid: 'Please input a valid MP4 URL.',
+    mp4_duration_failed: 'Failed to load MP4 metadata.',
+    mp4_duration_timeout: 'Timed out while loading MP4 metadata.',
+    mp4_duration_invalid: 'Failed to read MP4 duration.',
+    duration_result: 'Duration: {duration}',
+    duration_seconds: '{seconds} seconds',
   },
 };
 
